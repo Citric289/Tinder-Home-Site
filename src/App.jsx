@@ -5,6 +5,7 @@ import craigPhoto from "./craig-tinder-photo.jpg";
 import { POSTS, POSTS_BY_MARKET, getPostBySlug, postInMarket } from "./blog/posts";
 import { GUIDES_BY_MARKET, getGuideBySlug, guideInMarket } from "./neighborhoods/guides";
 import { REVIEWS } from "./reviews/reviews";
+import { trackPageView } from "./analytics";
 import siteStats from "../content/site/stats.json";
 import marketsContent from "../content/site/markets.json";
 import aboutContent from "../content/site/about.json";
@@ -359,6 +360,9 @@ const NAV_ITEMS = ["About", "Neighborhoods", "Testimonials", "Blog", "Contact"];
 
 function Nav({ activeTheme, onSwitch, onHome, scrolled }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navItems = (POSTS_BY_MARKET[activeTheme] || []).length > 0
+    ? NAV_ITEMS
+    : NAV_ITEMS.filter(item => item !== "Blog");
 
   // Lock body scroll while the mobile menu is open.
   useEffect(() => {
@@ -402,7 +406,7 @@ function Nav({ activeTheme, onSwitch, onHome, scrolled }) {
 
       {/* Desktop links */}
       <div className="lux-nav-links" style={{ display: "flex", alignItems: "center", gap: 36 }}>
-        {NAV_ITEMS.map(item => (
+        {navItems.map(item => (
           <a key={item} href={`#${item.toLowerCase()}`} style={{
             fontFamily: L.sans,
             fontSize: 10,
@@ -474,7 +478,7 @@ function Nav({ activeTheme, onSwitch, onHome, scrolled }) {
           }}
         >×</button>
 
-        {NAV_ITEMS.map(item => (
+        {navItems.map(item => (
           <a
             key={item}
             href={`#${item.toLowerCase()}`}
@@ -1116,6 +1120,11 @@ function Blog({ activeTheme, onOpenPost }) {
     cursor: disabled ? "default" : "pointer", display: "flex", alignItems: "center",
     justifyContent: "center", opacity: disabled ? 0.25 : 1, transition: "opacity 0.2s ease",
   });
+
+  // No posts for this market yet — omit the whole section rather than
+  // showing an empty heading over a blank band. Reappears automatically
+  // once a post is published.
+  if (total === 0) return null;
 
   return (
     <section id="blog" className="lux-section" style={{ padding: "120px 80px", background: L.cream, overflow: "hidden" }}>
@@ -2224,6 +2233,17 @@ export default function CraigTinderRealEstate() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Report a Google Analytics page view for each in-app screen — the market
+  // selector, each market's homepage, and every post/guide — so they show up
+  // individually. No-op until VITE_GA_ID is set (see analytics.js).
+  useEffect(() => {
+    let path = "/";
+    if (activeSlug) path = `/post/${activeSlug}`;
+    else if (activeGuideSlug) path = `/guide/${activeGuideSlug}`;
+    else if (activeTheme) path = `/${activeTheme}`;
+    trackPageView(path);
+  }, [activeTheme, activeSlug, activeGuideSlug]);
 
   // Sync the active post/guide with the URL hash so deep links + back/forward work.
   useEffect(() => {
