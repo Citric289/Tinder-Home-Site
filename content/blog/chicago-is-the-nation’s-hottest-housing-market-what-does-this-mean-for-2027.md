@@ -4,7 +4,7 @@ market: chicago
 date: December 2026
 readMinutes: 3
 excerpt: While much of the nation’s housing market has cooled, Chicago continues to defy national trends, leading the country in home-price appreciation among major metropolitan areas. Discover what’s driving our local real estate market and what buyers and sellers can expect heading into 2027.
-heroImage: /images/blog/blake-logo.png
+heroImage: /images/blog/Image 12-26-26 at 1.44 PM.png
 ---
 
 While much of the country has experienced a cooling real estate market, the Chicago area continues to tell a very different story.
