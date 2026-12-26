@@ -1,5 +1,5 @@
 {
-  "eyebrow": "About Craig",
+  "eyebrow": "About the Craig Tinder Team",
   "heading": "A Different Kind of Agent",
   "photo": "",
   "paragraphs": [
@@ -7,8 +7,14 @@
     "For 25 years he has applied that perspective across two of America's most distinct markets — the greater Chicago area, where he's closed 149+ sales in Park Ridge alone, and Florida's Gulf Coast. Whether it's a luxury sale, a first home, or a Midwest-to-Sunbelt relocation, you get Craig's direct line — no hand-offs, no assistants."
   ],
   "credentials": [
-    { "label": "Designations", "value": "CRS  ·  CNE  ·  Luxury Properties Specialist" },
-    { "label": "Recognition", "value": "Rolex Award  ·  5× Centurion  ·  Multi-Year Masters Club" }
+    {
+      "label": "Designations",
+      "value": "CRS  ·  CNE  ·  Luxury Properties Specialist"
+    },
+    {
+      "label": "Recognition",
+      "value": "Rolex Award  ·  5× Centurion  ·  Multi-Year Masters Club"
+    }
   ],
   "authorName": "Craig Tinder",
   "authorBio": "Twenty-five years guiding clients across the greater Chicago area and Florida's Gulf Coast. Former therapist and college lecturer — now a Park Ridge–based broker with $245M+ in career sales.",
